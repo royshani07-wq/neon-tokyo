@@ -1,0 +1,116 @@
+@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&family=Orbitron:wght@500;700;900&display=swap');
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+  --text-4xl: 36px;
+  --text-4xl--line-height: 40px;
+  --text-5xl: 48px;
+  --text-5xl--line-height: 52px;
+  --font-sans: "Rubik", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #070812;
+  --surface: #10101f;
+  --text: #e8f4ff;
+  --dim: #8b93b8;
+  --border: rgba(120, 140, 255, 0.22);
+  --accent: #ff2e88;
+  --on-accent: #ffffff;
+  --cyan: #22d3ee;
+  --amber: #ffb020;
+  --radius: 14px;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+html, body {
+  background: var(--bg);
+  overscroll-behavior: none;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.font-arcade {
+  font-family: "Orbitron", "Rubik", sans-serif;
+  letter-spacing: 0.04em;
+}
+
+.neon-title {
+  text-shadow:
+    0 0 6px rgba(255, 46, 136, 0.9),
+    0 0 22px rgba(255, 46, 136, 0.65),
+    0 0 54px rgba(255, 46, 136, 0.45),
+    0 0 110px rgba(255, 46, 136, 0.3);
+}
+
+.neon-cyan {
+  text-shadow:
+    0 0 6px rgba(34, 211, 238, 0.9),
+    0 0 22px rgba(34, 211, 238, 0.55),
+    0 0 54px rgba(34, 211, 238, 0.35);
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  92% { opacity: 1; }
+  93% { opacity: 0.55; }
+  94% { opacity: 1; }
+  96% { opacity: 0.75; }
+  97% { opacity: 1; }
+}
+.animate-flicker { animation: flicker 4.5s infinite; }
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(18px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.animate-rise { animation: rise-in 0.45s cubic-bezier(0.22, 1.2, 0.36, 1) both; }
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 46, 136, 0.55), 0 0 34px rgba(255, 46, 136, 0.45); }
+  50% { box-shadow: 0 0 0 6px rgba(255, 46, 136, 0), 0 0 54px rgba(255, 46, 136, 0.7); }
+}
+.animate-pulse-glow { animation: pulse-glow 1.8s ease-in-out infinite; }
+
+@keyframes wave-banner {
+  0% { opacity: 0; transform: scale(1.6); letter-spacing: 0.4em; }
+  18% { opacity: 1; transform: scale(1); }
+  78% { opacity: 1; }
+  100% { opacity: 0; transform: scale(0.96); }
+}
+.animate-wave-banner { animation: wave-banner 1.9s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-flicker, .animate-pulse-glow { animation: none; }
+}
+
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2rem;
+  }
+}
